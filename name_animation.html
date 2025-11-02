@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>anirudh</title>
+  <style>
+    /* Very simple centered page with animated name */
+    :root{--bg:#0f1724;--accent1:#7c3aed;--accent2:#06b6d4}
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      display:grid;place-items:center;
+      background: linear-gradient(180deg, #071024 0%, #07182a 50%, #061421 100%);
+      color: #fff;
+    }
+
+    .wrap{display:flex;flex-direction:column;gap:20px;align-items:center}
+
+    /* Big animated text */
+    .name{
+      font-size: clamp(40px, 12vw, 120px);
+      font-weight:800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position:relative;
+      transform-origin:center;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* subtle glowing outline */
+    .name::after{
+      content: attr(data-name);
+      position:absolute;left:0;right:0;top:0;bottom:0;
+      z-index:-1;
+      filter: blur(10px) saturate(120%);
+      opacity:0.55;
+      background: linear-gradient(90deg, rgba(124,58,237,0.45), rgba(6,182,212,0.45));
+      -webkit-background-clip: text;background-clip:text;color:transparent;
+    }
+
+    @keyframes float{
+      0%{transform: translateY(0) rotate(-1deg) scale(1)}
+      50%{transform: translateY(-10px) rotate(1deg) scale(1.02)}
+      100%{transform: translateY(0) rotate(-1deg) scale(1)}
+    }
+
+    /* small animated subtitle */
+    .subtitle{
+      font-size:16px;opacity:0.85;color:rgba(255,255,255,0.85);
+      display:flex;gap:8px;align-items:center
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(180deg,var(--accent1),var(--accent2));
+      animation: ping 1.8s infinite;
+    }
+    @keyframes ping{
+      0%{transform:scale(1);opacity:1}
+      70%{transform:scale(1.8);opacity:0}
+      100%{transform:scale(1.8);opacity:0}
+    }
+
+    /* responsive padding */
+    .card{padding:clamp(18px,4vw,36px);border-radius:18px;backdrop-filter: blur(6px);}
+  </style>
+</head>
+<body>
+  <div class="wrap card">
+    <div class="name" data-name="anirudh">anirudh</div>
+    <div class="subtitle"><div class="dot"></div><div>simple HTML + CSS animation</div></div>
+  </div>
+
+  <!-- Tips:
+       - Save this file as anirudh.html and open in a browser.
+       - Edit the text, colors, or animation timings in the <style> section.
+  -->
+</body>
+</html>
